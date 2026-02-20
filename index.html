@@ -6,9 +6,52 @@
     <title>Document</title>
 </head>
 <body>
-    
+    <h1>Список задач</h1>
 
+    <section>
+        <h2>Новая задача</h2>
+        <form>
+            <label for="task-title">Название задачи...</label>
+            <input type="text" id="task-title" name="task-title" placeholder="Название задачи...">
+            <button type="submit">+ Добавить</button>
+        </form>
+    </section>
 
-    <script type="module" src="./src/main.js"></script>
+    <hr>
+
+    <section>
+        <h3>Бэклог</h3>
+        <ul>
+            <li>Выучить JS</li>
+            <li>Выучить React</li>
+            <li>Сделать домашку</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>В процессе</h3>
+        <ul>
+            <li>Выпить смузи</li>
+            <li>Попить воды</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Готово</h3>
+        <ul>
+            <li>Позвонить маме</li>
+            <li>Погладить кота</li>
+        </ul>
+    </section>
+
+    <section>
+        <h3>Корзина</h3>
+        <ul>
+            <li>Сходить погулять</li>
+            <li>Прочитать Войну и Мир</li>
+        </ul>
+        <p><strong>× Очистить</strong></p>
+    </section>
+
 </body>
 </html>
