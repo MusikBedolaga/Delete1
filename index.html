@@ -1,14 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Список задач</title>
+    <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-    
+    <div class="page">
+        <header class="page__header">
+            <h1 class="page__title">Список задач</h1>
+        </header>
 
+        <main class="page__content">
+            <section class="task-form" aria-label="Новая задача">
+                <h2 class="task-form__title">Новая задача</h2>
+                <form class="task-form__body" action="#">
+                    <label class="sr-only" for="task-title">Название задачи</label>
+                    <div class="task-form__row">
+                        <input class="task-form__input" type="text" id="task-title" name="task-title" placeholder="Название задачи...">
+                        <button class="task-form__button" type="submit">+ Добавить</button>
+                    </div>
+                </form>
+            </section>
 
-    <script type="module" src="./src/main.js"></script>
+            <section class="board" aria-label="Доска задач">
+                <div class="board__column board-column board-column--backlog">
+                    <h3 class="board-column__title board-column__title--backlog">Бэклог</h3>
+                    <ul class="task-list">
+                        <li class="task-card">Выучить JS</li>
+                        <li class="task-card">Выучить React</li>
+                        <li class="task-card">Сделать домашку</li>
+                    </ul>
+                </div>
+
+                <div class="board__column board-column board-column--in-progress">
+                    <h3 class="board-column__title board-column__title--in-progress">В процессе</h3>
+                    <ul class="task-list">
+                        <li class="task-card">Выпить смузи</li>
+                        <li class="task-card">Попить воды</li>
+                    </ul>
+                </div>
+
+                <div class="board__column board-column board-column--done">
+                    <h3 class="board-column__title board-column__title--done">Готово</h3>
+                    <ul class="task-list">
+                        <li class="task-card">Позвонить маме</li>
+                        <li class="task-card">Погладить кота</li>
+                    </ul>
+                </div>
+
+                <div class="board__column board-column board-column--trash">
+                    <h3 class="board-column__title board-column__title--trash">Корзина</h3>
+                    <ul class="task-list">
+                        <li class="task-card">Сходить погулять</li>
+                        <li class="task-card">Прочитать Войну и Мир</li>
+                    </ul>
+                    <button class="trash-clear" type="button">
+                        <span class="trash-clear__icon" aria-hidden="true">×</span>
+                        Очистить
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
 </body>
 </html>
