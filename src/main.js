@@ -29,10 +29,8 @@ const COLUMNS = [
 ];
 
 const pageContainer = document.querySelector('.page');
-// ИСПРАВЛЕНО: было .page_content, а нужно .page__content (два подчеркивания)
 const mainContainer = document.querySelector('.page__content');
 
-// Проверка на случай, если контейнеры не найдены
 if (!pageContainer) {
     console.error('Не найден элемент с классом .page');
 } else {
