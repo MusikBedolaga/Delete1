@@ -5,29 +5,6 @@ import TasksListComponent from './view/tasks-list-component.js';
 import TaskComponent from './view/task-component.js';
 import {render, RenderPosition} from './framework/render.js';
 
-const COLUMNS = [
-    { 
-        type: 'backlog', 
-        title: 'Бэклог', 
-        tasks: ['Выучить JS', 'Выучить React', 'Сделать домашку'] 
-    },
-    { 
-        type: 'in-progress', 
-        title: 'В процессе', 
-        tasks: ['Выпить смузи', 'Попить воды'] 
-    },
-    { 
-        type: 'done', 
-        title: 'Готово', 
-        tasks: ['Позвонить маме', 'Погладить кота'] 
-    },
-    { 
-        type: 'trash', 
-        title: 'Корзина', 
-        tasks: ['Сходить погулять', 'Прочитать Войну и Мир'] 
-    }
-];
-
 const pageContainer = document.querySelector('.page');
 const mainContainer = document.querySelector('.page__content');
 
@@ -47,15 +24,16 @@ if (!mainContainer) {
     
     const boardContainer = taskBoardComponent.getElement();
     
-    COLUMNS.forEach(column => {
-        const tasksListComponent = new TasksListComponent(column.type, column.title);
+    const columnTypes = ['backlog', 'in-progress', 'done', 'trash'];
+
+    for (let i = 0; i < 4; i++) {
+        const tasksListComponent = new TasksListComponent(columnTypes[i], 'Список задач');
         render(tasksListComponent, boardContainer);
-        
+
         const tasksContainer = tasksListComponent.getElement().querySelector('.task-list');
-        
-        column.tasks.forEach(taskText => {
-            const taskComponent = new TaskComponent(taskText);
-            render(taskComponent, tasksContainer);
-        });
-    });
+
+        for (let j = 0; j < 4; j++) {
+            render(new TaskComponent(`Задача ${j + 1}`), tasksContainer, RenderPosition.BEFOREEND);
+        }
+    }
 }
