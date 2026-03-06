@@ -157,6 +157,8 @@ body {
   margin: 0 0 14px;
   box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08);
   user-select: none;
+  background: #e5e7eb;
+  color: #374151;
 }
 
 .board-column__title--backlog {
