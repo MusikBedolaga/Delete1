@@ -5,7 +5,7 @@ function createTasksListComponentTemplate(columnType, title) {
     
     return (
         `<div class="board__column board-column ${columnClass}">
-            <h3 class="board-column__title">${title}</h3>
+            <h3 class="board-column__title board-column__title--${columnType}">${title}</h3>
             <ul class="task-list">
             </ul>
         </div>`

@@ -198,6 +198,73 @@ body {
   line-height: 1.25;
 }
 
+.task-card.task {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-left: 22px;
+}
+
+.task-card.task::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 10px;
+  width: 6px;
+  border-radius: 999px;
+  background: var(--task-accent, #e5e7eb);
+}
+
+.task__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.task__view {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.task__input {
+  display: none;
+}
+
+.task__edit {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+
+.task__edit:hover {
+  filter: brightness(0.98);
+}
+
+.task__edit:active {
+  transform: translateY(1px);
+}
+
+.task__edit-icon {
+  font-size: 14px;
+  line-height: 1;
+  color: rgba(31, 42, 55, 0.8);
+}
+
+.task--backlog { --task-accent: #9ca3af; }
+.task--in-progress { --task-accent: #2563eb; }
+.task--done { --task-accent: #16a34a; }
+.task--trash { --task-accent: #b91c1c; }
+
 /* Trash column */
 .board-column--trash {
   position: relative;
@@ -236,7 +303,6 @@ body {
   opacity: 0.95;
 }
 
-/* Responsive */
 @media (max-width: 1020px) {
   .board {
     grid-template-columns: repeat(2, minmax(0, 1fr));

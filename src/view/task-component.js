@@ -1,18 +1,24 @@
 import {createElement} from '../framework/render.js';
 
-function createTaskComponentTemplate(taskText) {
+function createTaskComponentTemplate(task) {
+    const {title, status} = task;
+
     return (
-        `<li class="task-card">${taskText}</li>`
+        `<li class="task-card task task--${status}">
+          <div class="task__body">
+            <p class="task__view">${title}</p>
+          </div>
+        </li>`
     );
 }
 
 export default class TaskComponent {
-    constructor(taskText) {
-        this.taskText = taskText;
+    constructor({task}) {
+        this.task = task;
     }
 
     getTemplate() {
-        return createTaskComponentTemplate(this.taskText);
+        return createTaskComponentTemplate(this.task);
     }
 
     getElement() {
