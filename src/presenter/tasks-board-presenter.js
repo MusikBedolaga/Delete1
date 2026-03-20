@@ -4,10 +4,15 @@ import TaskBoardComponent from "../view/task-board-component.js";
 import {render} from "../framework/render.js";
 import {Status, StatusLabel} from "../const.js";
 import TrashClearComponent from "../view/trash-clear-component.js";
+import NoTaskComponent from "../view/no-task-component.js";
 
 export default class TasksBoardPresenter {
     #boardContainer = null;
     #tasksModel = null;
+
+    #tasksBoardComponent = new TaskBoardComponent();
+
+    #boardTasks = [];
 
     constructor({boardContainer, tasksModel}) {
         this.#boardContainer = boardContainer;
@@ -15,27 +20,53 @@ export default class TasksBoardPresenter {
     }
     
     init() {
-        const tasksBoardComponent = new TaskBoardComponent();
-        render(tasksBoardComponent, this.#boardContainer);
+        this.#boardTasks = [...this.#tasksModel.tasks];
+        this.#renderBoard();
+    }
 
-        const tasks = this.#tasksModel.getTasks();
-        const statuses = [Status.BACKLOG, Status.PROCESSING, Status.DONE, Status.TRASH];
+    #renderTask(task, container) {
+        const taskComponent = new TaskComponent({task});
 
-        for (const status of statuses) {
-            const tasksListComponent = new TasksListComponent(status, StatusLabel[status]);
-            render(tasksListComponent, tasksBoardComponent.getElement());
+        render(taskComponent, container);
+    }
 
-            const tasksListElement = tasksListComponent.getElement().querySelector('.task-list');
-            const tasksByStatus = tasks.filter((task) => task.status === status);
+    #renderNoTask(container) {
+        const noTaskComponent = new NoTaskComponent();
 
-            for (const task of tasksByStatus) {
-                const taskComponent = new TaskComponent({task});
-                render(taskComponent, tasksListElement);
-            }
+        render(noTaskComponent, container);
+    }
 
-            if (status === Status.TRASH) {
-                render(new TrashClearComponent(), tasksListComponent.getElement());
-            }
+    #renderClearTrashButton(container) {
+        const trashClearComponent = new TrashClearComponent();
+
+        render(trashClearComponent, container);
+    }
+
+    #renderTasksList(status, container) {
+        const tasksListComponent = new TasksListComponent(status, StatusLabel[status]);
+        render(tasksListComponent, container);
+
+        const tasksListElement = tasksListComponent.element.querySelector('.task-list');
+        const tasksForStatus = this.#boardTasks.filter((task) => task.status === status);
+
+        if (tasksForStatus.length === 0) {
+            this.#renderNoTask(tasksListElement);
+        } else {
+            tasksForStatus.forEach((task) => {
+                this.#renderTask(task, tasksListElement);
+            });
         }
+
+        if (status === Status.TRASH) {
+            this.#renderClearTrashButton(tasksListComponent.element);
+        }
+    }
+
+    #renderBoard() {
+        render(this.#tasksBoardComponent, this.#boardContainer);
+
+        Object.values(Status).forEach((status) => {
+            this.#renderTasksList(status, this.#tasksBoardComponent.element);
+        });
     }
 }
