@@ -1,4 +1,4 @@
-import {createElement} from '../framework/render.js';
+import { AbstractComponent } from '../framework/view/abstract-component.js';
 
 function createTasksListComponentTemplate(columnType, title) {
     const columnClass = `board-column--${columnType}`;
@@ -12,24 +12,14 @@ function createTasksListComponentTemplate(columnType, title) {
     );
 }
 
-export default class TasksListComponent {
+export default class TasksListComponent extends AbstractComponent {
     constructor(columnType, title) {
+        super();
         this.columnType = columnType;
         this.title = title;
     }
 
-    getTemplate() {
+    get template() {
         return createTasksListComponentTemplate(this.columnType, this.title);
-    }
-
-    getElement() {
-        if (!this.element) {
-            this.element = createElement(this.getTemplate());
-        }
-        return this.element;
-    }
-
-    removeElement() {
-        this.element = null;
     }
 }
