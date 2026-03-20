@@ -198,6 +198,21 @@ body {
   line-height: 1.25;
 }
 
+.task-card--empty {
+  min-height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: 2px dashed rgba(15, 23, 42, 0.12);
+  background: transparent;
+  box-shadow: none;
+  color: rgba(107, 114, 128, 0.75);
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+}
+
 .task-card.task {
   position: relative;
   display: flex;
