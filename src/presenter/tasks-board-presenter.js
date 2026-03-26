@@ -17,6 +17,7 @@ export default class TasksBoardPresenter {
         this.#tasksModel = tasksModel;
 
         this.#tasksModel.addObserver(this.#handleModelChange.bind(this));
+        
     }
     
     init() {
@@ -36,8 +37,11 @@ export default class TasksBoardPresenter {
         render(noTaskComponent, container);
     }
 
-    #renderClearTrashButton(container) {
-        const trashClearComponent = new TrashClearComponent();
+    #renderClearTrashButton(container, isDisabled) {
+        const trashClearComponent = new TrashClearComponent({
+            onClick: () => this.clearTrash(),
+            isDisabled
+        });
 
         render(trashClearComponent, container);
     }
@@ -58,7 +62,7 @@ export default class TasksBoardPresenter {
         }
 
         if (status === Status.TRASH) {
-            this.#renderClearTrashButton(tasksListComponent.element);
+            this.#renderClearTrashButton(tasksListComponent.element, tasksForStatus.length === 0);
         }
     }
 
@@ -79,6 +83,10 @@ export default class TasksBoardPresenter {
         this.#tasksModel.addTask(taskTitle);
 
         document.querySelector('#task-title').value = '';
+    }
+
+    clearTrash() {
+        this.#tasksModel.clearTrash();
     }
 
     #handleModelChange() {

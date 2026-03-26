@@ -33,6 +33,11 @@ export default class TasksModel {
         return newTask;
     }
 
+    clearTrash() {
+        this.#boardtasks = this.#boardtasks.filter((task) => task.status !== 'trash');
+        this._notifyObservers();
+    }
+
     _notifyObservers() {
         this.#observers.forEach((observer) => observer());
     }
