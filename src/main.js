@@ -6,6 +6,17 @@ import TasksModel from './model/tasks-model.js';
 
 const pageContainer = document.querySelector('.page');
 const mainContainer = document.querySelector('.page__content');
+const tasksBoardPresenter = new TasksBoardPresenter({
+    boardContainer: mainContainer,
+    tasksModel: new TasksModel()
+});
+const formAddTaskComponent = new FormAddTaskComponent({
+    onClick: handleNewTaskButtonClick
+});
+
+function handleNewTaskButtonClick() {
+    tasksBoardPresenter.createTask();
+}
 
 if (!pageContainer) {
     console.error('Не найден элемент с классом .page');
@@ -16,13 +27,6 @@ if (!pageContainer) {
 if (!mainContainer) {
     console.error('Не найден элемент с классом .page__content');
 } else {
-    render(new FormAddTaskComponent(), mainContainer);
-    
-    const tasksModel = new TasksModel();
-    const tasksBoardPresenter = new TasksBoardPresenter({
-        boardContainer: mainContainer,
-        tasksModel
-    });
-    
+    render(formAddTaskComponent, mainContainer);
     tasksBoardPresenter.init();
 }

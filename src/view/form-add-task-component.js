@@ -16,6 +16,17 @@ function createFormAddTaskComponentTemplate() {
 }
 
 export default class FormAddTaskComponent extends AbstractComponent {
+    #handleClick = null;
+    #clickHandler = (evt) => {
+        evt.preventDefault();
+        this.#handleClick();
+    }
+
+    constructor({ onClick }) {
+        super();
+        this.#handleClick = onClick;
+        this.element.addEventListener('submit', this.#clickHandler);
+    }
     get template() {
         return createFormAddTaskComponentTemplate();
     }

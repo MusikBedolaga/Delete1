@@ -9,14 +9,15 @@ import NoTaskComponent from "../view/no-task-component.js";
 export default class TasksBoardPresenter {
     #boardContainer = null;
     #tasksModel = null;
-
     #tasksBoardComponent = new TaskBoardComponent();
-
     #boardTasks = [];
 
     constructor({boardContainer, tasksModel}) {
         this.#boardContainer = boardContainer;
         this.#tasksModel = tasksModel;
+
+        this.#tasksModel.addObserver(this.#handleModelChange.bind(this));
+        
     }
     
     init() {
@@ -36,8 +37,11 @@ export default class TasksBoardPresenter {
         render(noTaskComponent, container);
     }
 
-    #renderClearTrashButton(container) {
-        const trashClearComponent = new TrashClearComponent();
+    #renderClearTrashButton(container, isDisabled) {
+        const trashClearComponent = new TrashClearComponent({
+            onClick: () => this.clearTrash(),
+            isDisabled
+        });
 
         render(trashClearComponent, container);
     }
@@ -58,7 +62,7 @@ export default class TasksBoardPresenter {
         }
 
         if (status === Status.TRASH) {
-            this.#renderClearTrashButton(tasksListComponent.element);
+            this.#renderClearTrashButton(tasksListComponent.element, tasksForStatus.length === 0);
         }
     }
 
@@ -68,5 +72,30 @@ export default class TasksBoardPresenter {
         Object.values(Status).forEach((status) => {
             this.#renderTasksList(status, this.#tasksBoardComponent.element);
         });
+    }
+
+    createTask() {
+        const taskTitle = document.querySelector('#task-title').value.trim();
+        if (!taskTitle) {
+            return;
+        }
+
+        this.#tasksModel.addTask(taskTitle);
+
+        document.querySelector('#task-title').value = '';
+    }
+
+    clearTrash() {
+        this.#tasksModel.clearTrash();
+    }
+
+    #handleModelChange() {
+        this.#boardTasks = [...this.#tasksModel.tasks];
+        this.#clearBoard();
+        this.#renderBoard();
+    }
+
+    #clearBoard() {
+        this.#tasksBoardComponent.element.innerHTML = '';
     }
 }
