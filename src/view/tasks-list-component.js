@@ -13,13 +13,28 @@ function createTasksListComponentTemplate(columnType, title) {
 }
 
 export default class TasksListComponent extends AbstractComponent {
-    constructor(columnType, title) {
+    constructor(columnType, title, onTaskDrop) {
         super();
         this.columnType = columnType;
         this.title = title;
+        this.#setDropHandler(onTaskDrop);
     }
 
     get template() {
         return createTasksListComponentTemplate(this.columnType, this.title);
+    }
+
+    #setDropHandler(onTaskDrop) {
+        const container = this.element;
+
+        container.addEventListener('dragover', (event) => {
+            event.preventDefault();
+        });
+
+        container.addEventListener('drop', (event) => {
+            event.preventDefault();
+            const taskId = event.dataTransfer.getData('text/plain');
+            onTaskDrop(taskId, this.columnType);
+        });
     }
 }
