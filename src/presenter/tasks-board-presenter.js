@@ -47,7 +47,11 @@ export default class TasksBoardPresenter {
     }
 
     #renderTasksList(status, container) {
-        const tasksListComponent = new TasksListComponent(status, StatusLabel[status]);
+        const tasksListComponent = new TasksListComponent(
+            status,
+            StatusLabel[status],
+            this.#handleTaskDrop.bind(this)
+        );
         render(tasksListComponent, container);
 
         const tasksListElement = tasksListComponent.element.querySelector('.task-list');
@@ -97,5 +101,9 @@ export default class TasksBoardPresenter {
 
     #clearBoard() {
         this.#tasksBoardComponent.element.innerHTML = '';
+    }
+
+    #handleTaskDrop(taskId, newStatus, targetIndex) {
+        this.#tasksModel.updateTaskStatus(taskId, newStatus, targetIndex);
     }
 }
