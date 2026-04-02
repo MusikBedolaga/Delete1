@@ -1,5 +1,19 @@
 import { AbstractComponent } from '../framework/view/abstract-component.js';
 
+function getDropTargetIndex(taskListElement, draggedTaskId, clientY) {
+    const taskElements = [
+        ...taskListElement.querySelectorAll('.task-card'),
+    ].filter((taskElement) => taskElement.dataset.taskId !== String(draggedTaskId));
+
+    const targetIndex = taskElements.findIndex((taskElement) => {
+        const { top, height } = taskElement.getBoundingClientRect();
+
+        return clientY < top + height / 2;
+    });
+
+    return targetIndex === -1 ? taskElements.length : targetIndex;
+}
+
 function createTasksListComponentTemplate(columnType, title) {
     const columnClass = `board-column--${columnType}`;
     
@@ -26,6 +40,7 @@ export default class TasksListComponent extends AbstractComponent {
 
     #setDropHandler(onTaskDrop) {
         const container = this.element;
+        const taskListElement = container.querySelector('.task-list');
 
         container.addEventListener('dragover', (event) => {
             event.preventDefault();
@@ -34,7 +49,9 @@ export default class TasksListComponent extends AbstractComponent {
         container.addEventListener('drop', (event) => {
             event.preventDefault();
             const taskId = event.dataTransfer.getData('text/plain');
-            onTaskDrop(taskId, this.columnType);
+            const targetIndex = getDropTargetIndex(taskListElement, taskId, event.clientY);
+
+            onTaskDrop(taskId, this.columnType, targetIndex);
         });
     }
 }

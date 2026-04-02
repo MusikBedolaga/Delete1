@@ -42,11 +42,43 @@ export default class TasksModel {
         this.#observers.forEach((observer) => observer());
     }
 
-    updateTaskStatus(taskId, newStatus) {
-        const task = this.#boardtasks.find(task => task.id == taskId);
-        if (task) {
-            task.status = newStatus;
-            this._notifyObservers();
+    updateTaskStatus(taskId, newStatus, targetIndex = null) {
+        const currentTaskIndex = this.#boardtasks.findIndex((task) => task.id == taskId);
+
+        if (currentTaskIndex === -1) {
+            return;
         }
+
+        const [task] = this.#boardtasks.splice(currentTaskIndex, 1);
+        task.status = newStatus;
+
+        if (targetIndex === null) {
+            this.#boardtasks.push(task);
+            this._notifyObservers();
+            return;
+        }
+
+        const tasksWithTargetStatus = this.#boardtasks
+            .map((currentTask, index) => ({ currentTask, index }))
+            .filter(({ currentTask }) => currentTask.status === newStatus);
+
+        const normalizedTargetIndex = Math.max(
+            0,
+            Math.min(targetIndex, tasksWithTargetStatus.length)
+        );
+
+        if (tasksWithTargetStatus.length === 0) {
+            this.#boardtasks.push(task);
+            this._notifyObservers();
+            return;
+        }
+
+        const lastTaskWithTargetStatus = tasksWithTargetStatus[tasksWithTargetStatus.length - 1];
+        const insertAt = normalizedTargetIndex === tasksWithTargetStatus.length
+            ? lastTaskWithTargetStatus.index + 1
+            : tasksWithTargetStatus[normalizedTargetIndex].index;
+
+        this.#boardtasks.splice(insertAt, 0, task);
+        this._notifyObservers();
     }
 }

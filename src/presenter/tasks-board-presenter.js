@@ -103,7 +103,7 @@ export default class TasksBoardPresenter {
         this.#tasksBoardComponent.element.innerHTML = '';
     }
 
-    #handleTaskDrop(taskId, newStatus) {
-        this.#tasksModel.updateTaskStatus(taskId, newStatus)
+    #handleTaskDrop(taskId, newStatus, targetIndex) {
+        this.#tasksModel.updateTaskStatus(taskId, newStatus, targetIndex);
     }
 }
