@@ -2,7 +2,7 @@ import TasksListComponent from "../view/tasks-list-component.js";
 import TaskComponent from "../view/task-component.js";
 import TaskBoardComponent from "../view/task-board-component.js";
 import {render} from "../framework/render.js";
-import {Status, StatusLabel} from "../const.js";
+import {Status, StatusLabel, UpdateType} from "../const.js";
 import TrashClearComponent from "../view/trash-clear-component.js";
 import NoTaskComponent from "../view/no-task-component.js";
 
@@ -17,12 +17,10 @@ export default class TasksBoardPresenter {
         this.#tasksModel = tasksModel;
 
         this.#tasksModel.addObserver(this.#handleModelChange.bind(this));
-        
     }
-    
-    init() {
-        this.#boardTasks = [...this.#tasksModel.tasks];
-        this.#renderBoard();
+
+    async init() {
+        await this.#tasksModel.init();
     }
 
     #renderTask(task, container) {
@@ -78,22 +76,41 @@ export default class TasksBoardPresenter {
         });
     }
 
-    createTask() {
+    async createTask() {
         const taskTitle = document.querySelector('#task-title').value.trim();
         if (!taskTitle) {
             return;
         }
 
-        this.#tasksModel.addTask(taskTitle);
-
-        document.querySelector('#task-title').value = '';
+        try {
+            await this.#tasksModel.addTask(taskTitle);
+            document.querySelector('#task-title').value = '';
+        } catch (err) {
+            console.error("Ошибка при создании задачи:", err)
+        }
     }
 
-    clearTrash() {
-        this.#tasksModel.clearTrash();
+    async clearTrash() {
+        await this.#tasksModel.clearTrash();
     }
 
-    #handleModelChange() {
+    #handleModelChange(updateType, payload) {
+        switch (updateType) {
+            case UpdateType.INIT:
+            case UpdateType.MAJOR:
+                this.#rerenderBoardFromModel();
+                break;
+            case UpdateType.MINOR:
+            case UpdateType.PATCH:
+                this.#rerenderBoardFromModel();
+                break;
+            default:
+                console.warn(`Неизвестный тип обновления модели: ${updateType}`, payload);
+                this.#rerenderBoardFromModel();
+        }
+    }
+
+    #rerenderBoardFromModel() {
         this.#boardTasks = [...this.#tasksModel.tasks];
         this.#clearBoard();
         this.#renderBoard();
@@ -103,7 +120,7 @@ export default class TasksBoardPresenter {
         this.#tasksBoardComponent.element.innerHTML = '';
     }
 
-    #handleTaskDrop(taskId, newStatus, targetIndex) {
-        this.#tasksModel.updateTaskStatus(taskId, newStatus, targetIndex);
+    async #handleTaskDrop(taskId, newStatus, targetIndex) {
+        await this.#tasksModel.updateTaskStatus(taskId, newStatus, targetIndex);
     }
 }
