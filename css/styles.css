@@ -137,6 +137,51 @@ body {
   transform: translateY(1px);
 }
 
+/* Loading */
+.loading-view {
+  margin-top: 26px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: 44px 24px 40px;
+}
+
+.loading-view__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.loading-view__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(47, 128, 237, 0.22);
+  border-top-color: var(--header);
+  border-radius: 50%;
+  animation: loading-view-spin 0.8s linear infinite;
+}
+
+.loading-view__text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@keyframes loading-view-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-view__spinner {
+    animation-duration: 1.6s;
+  }
+}
+
 /* Board */
 .board {
   margin-top: 26px;
