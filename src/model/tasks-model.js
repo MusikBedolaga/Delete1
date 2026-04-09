@@ -45,11 +45,7 @@ export default class TasksModel extends Observable {
 
             try {
                 this.#boardtasks = await this.#tasksApiService.replaceTasks(this.#boardtasks);
-            } catch (syncErr) {
-                console.error(
-                    'Задача создана, но не удалось перезаписать список со строковыми статусами:',
-                    syncErr
-                );
+            } catch {
             }
 
             const result =
@@ -57,7 +53,6 @@ export default class TasksModel extends Observable {
             this._notify(UpdateType.MINOR, result);
             return result;
         } catch (err) {
-            console.error('Ошибка при добавлении задачи на сервер:', err);
             throw err;
         }
     }
@@ -73,10 +68,9 @@ export default class TasksModel extends Observable {
         try {
             this.#boardtasks = await this.#tasksApiService.replaceTasks(remaining);
             this._notify(UpdateType.MAJOR);
-        } catch (err) {
+        } catch {
             this.#boardtasks = backup.map((t) => ({...t}));
             this._notify(UpdateType.MAJOR);
-            console.error('Ошибка при очистке корзины на сервере:', err);
         }
     }
 
@@ -123,10 +117,9 @@ export default class TasksModel extends Observable {
             this.#boardtasks = await this.#tasksApiService.replaceTasks(this.#boardtasks);
 
             this._notify(UpdateType.MINOR, {taskId, newStatus});
-        } catch (err) {
+        } catch {
             this.#boardtasks = backup.map((t) => ({...t}));
             this._notify(UpdateType.MINOR, {taskId, newStatus});
-            console.error('Ошибка при обновлении задачи на сервере:', err);
         }
     }
 }

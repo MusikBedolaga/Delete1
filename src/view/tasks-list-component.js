@@ -1,4 +1,4 @@
-import { AbstractComponent } from '../framework/view/abstract-component.js';
+import {AbstractComponent} from '../framework/view/abstract-component.js';
 
 function getDropTargetIndex(taskListElement, draggedTaskId, clientY) {
     const taskElements = [
@@ -6,7 +6,7 @@ function getDropTargetIndex(taskListElement, draggedTaskId, clientY) {
     ].filter((taskElement) => taskElement.dataset.taskId !== String(draggedTaskId));
 
     const targetIndex = taskElements.findIndex((taskElement) => {
-        const { top, height } = taskElement.getBoundingClientRect();
+        const {top, height} = taskElement.getBoundingClientRect();
 
         return clientY < top + height / 2;
     });
@@ -14,28 +14,35 @@ function getDropTargetIndex(taskListElement, draggedTaskId, clientY) {
     return targetIndex === -1 ? taskElements.length : targetIndex;
 }
 
-function createTasksListComponentTemplate(columnType, title) {
+function createTasksListComponentTemplate(columnType, title, listId, groupClass) {
     const columnClass = `board-column--${columnType}`;
-    
+
     return (
-        `<div class="board__column board-column ${columnClass}">
+        `<article class="taskboard__group taskboard__group--${groupClass} board__column board-column ${columnClass}">
             <h3 class="board-column__title board-column__title--${columnType}">${title}</h3>
-            <ul class="task-list">
+            <ul class="task-list" id="${listId}">
             </ul>
-        </div>`
+        </article>`
     );
 }
 
 export default class TasksListComponent extends AbstractComponent {
-    constructor(columnType, title, onTaskDrop) {
+    constructor(columnType, title, listId, groupClass, onTaskDrop) {
         super();
         this.columnType = columnType;
         this.title = title;
+        this.listId = listId;
+        this.groupClass = groupClass;
         this.#setDropHandler(onTaskDrop);
     }
 
     get template() {
-        return createTasksListComponentTemplate(this.columnType, this.title);
+        return createTasksListComponentTemplate(
+            this.columnType,
+            this.title,
+            this.listId,
+            this.groupClass
+        );
     }
 
     #setDropHandler(onTaskDrop) {

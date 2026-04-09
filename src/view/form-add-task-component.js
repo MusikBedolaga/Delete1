@@ -2,12 +2,12 @@ import { AbstractComponent } from '../framework/view/abstract-component.js';
 
 function createFormAddTaskComponentTemplate() {
     return (
-        `<section class="task-form" aria-label="Новая задача">
+        `<section class="task-form add-task" aria-label="Новая задача">
             <h2 class="task-form__title">Новая задача</h2>
-            <form class="task-form__body" action="#">
-                <label class="sr-only" for="task-title">Название задачи</label>
+            <form class="task-form__body add-task" action="#">
+                <label class="sr-only" for="add-task">Название задачи</label>
                 <div class="task-form__row">
-                    <input class="task-form__input" type="text" id="task-title" name="task-title" placeholder="Название задачи...">
+                    <input class="task-form__input" type="text" id="add-task" name="add-task" placeholder="Название задачи...">
                     <button class="task-form__button" type="submit">+ Добавить</button>
                 </div>
             </form>

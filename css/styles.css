@@ -183,6 +183,7 @@ body {
 }
 
 /* Board */
+.taskboard.board,
 .board {
   margin-top: 26px;
   display: grid;

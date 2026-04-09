@@ -3,6 +3,13 @@ import TaskComponent from "../view/task-component.js";
 import TaskBoardComponent from "../view/task-board-component.js";
 import {render} from "../framework/render.js";
 import {Status, StatusLabel, UpdateType} from "../const.js";
+
+const COLUMN_E2E = {
+    [Status.BACKLOG]: {listId: `backlog`, groupClass: `backlog`},
+    [Status.PROCESSING]: {listId: `processing`, groupClass: `processing`},
+    [Status.DONE]: {listId: `done`, groupClass: `done`},
+    [Status.TRASH]: {listId: `basket`, groupClass: `basket`},
+};
 import TrashClearComponent from "../view/trash-clear-component.js";
 import NoTaskComponent from "../view/no-task-component.js";
 import LoadingViewComponent from "../view/loading-view-component.js";
@@ -65,9 +72,12 @@ export default class TasksBoardPresenter {
     }
 
     #renderTasksList(status, container) {
+        const {listId, groupClass} = COLUMN_E2E[status];
         const tasksListComponent = new TasksListComponent(
             status,
             StatusLabel[status],
+            listId,
+            groupClass,
             this.#handleTaskDrop.bind(this)
         );
         render(tasksListComponent, container);
@@ -97,16 +107,20 @@ export default class TasksBoardPresenter {
     }
 
     async createTask() {
-        const taskTitle = document.querySelector('#task-title').value.trim();
+        const input = document.querySelector('#add-task');
+        if (!input) {
+            return;
+        }
+        const taskTitle = input.value.trim();
         if (!taskTitle) {
             return;
         }
 
         try {
             await this.#tasksModel.addTask(taskTitle);
-            document.querySelector('#task-title').value = '';
+            input.value = '';
         } catch (err) {
-            console.error("Ошибка при создании задачи:", err)
+            throw err;
         }
     }
 
@@ -125,7 +139,6 @@ export default class TasksBoardPresenter {
                 this.#rerenderBoardFromModel();
                 break;
             default:
-                console.warn(`Неизвестный тип обновления модели: ${updateType}`, payload);
                 this.#rerenderBoardFromModel();
         }
     }

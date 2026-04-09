@@ -23,18 +23,14 @@ const formAddTaskComponent = new FormAddTaskComponent({
 });
 
 function handleNewTaskButtonClick() {
-    tasksBoardPresenter.createTask();
+    void tasksBoardPresenter.createTask().catch(() => {});
 }
 
-if (!pageContainer) {
-    console.error('Не найден элемент с классом .page');
-} else {
+if (pageContainer) {
     render(new HeaderComponent(), pageContainer, RenderPosition.AFTERBEGIN);
 }
 
-if (!mainContainer) {
-    console.error('Не найден элемент с классом .page__content');
-} else {
+if (mainContainer) {
     render(formAddTaskComponent, mainContainer);
     tasksBoardPresenter.init();
 }
