@@ -1,30 +1,4 @@
 export const tasks = [
-    // {
-    //     id: "1",
-    //     title: "Сходить в магазин",
-    //     status: "backlog"
-    // },
-    // {
-    //     id: "2",
-    //     title: "Пойти погулять",
-    //     status: "backlog"
-    // },
-    // {
-    //     id: "3",
-    //     title: "Устраиться на работу",
-    //     status: "backlog"
-    // },
-    // {
-    //     id: "4",
-    //     title: "Купить подарок другу",
-    //     status: "backlog"
-    // },
-    // {
-    //     id: "5",
-    //     title: "Записаться к врачу",
-    //     status: "backlog"
-    // },
-    
     {
         id: "6",
         title: "Выучить JS",

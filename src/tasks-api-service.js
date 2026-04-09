@@ -55,10 +55,6 @@ export default class TasksApiService extends ApiService {
         return this.adaptToClient({...task, ...data, status: task.status});
     }
 
-    /**
-     * Полная замена списка задач на сервере (Mokky: PATCH /tasks с массивом).
-     * Используется при очистке корзины — в теле только задачи без status trash.
-     */
     async replaceTasks(tasks) {
         const response = await this._load({
             url: 'tasks',

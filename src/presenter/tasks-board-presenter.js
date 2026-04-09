@@ -5,12 +5,14 @@ import {render} from "../framework/render.js";
 import {Status, StatusLabel, UpdateType} from "../const.js";
 import TrashClearComponent from "../view/trash-clear-component.js";
 import NoTaskComponent from "../view/no-task-component.js";
+import LoadingViewComponent from "../view/loading-view-component.js";
 
 export default class TasksBoardPresenter {
     #boardContainer = null;
     #tasksModel = null;
     #tasksBoardComponent = new TaskBoardComponent();
     #boardTasks = [];
+    #loadingView = null;
 
     constructor({boardContainer, tasksModel}) {
         this.#boardContainer = boardContainer;
@@ -20,7 +22,25 @@ export default class TasksBoardPresenter {
     }
 
     async init() {
+        this.#showLoading();
         await this.#tasksModel.init();
+    }
+
+    #showLoading() {
+        if (this.#loadingView) {
+            return;
+        }
+        this.#loadingView = new LoadingViewComponent();
+        render(this.#loadingView, this.#boardContainer);
+    }
+
+    #hideLoading() {
+        if (!this.#loadingView) {
+            return;
+        }
+        this.#loadingView.element.remove();
+        this.#loadingView.removeElement();
+        this.#loadingView = null;
     }
 
     #renderTask(task, container) {
@@ -111,6 +131,7 @@ export default class TasksBoardPresenter {
     }
 
     #rerenderBoardFromModel() {
+        this.#hideLoading();
         this.#boardTasks = [...this.#tasksModel.tasks];
         this.#clearBoard();
         this.#renderBoard();
